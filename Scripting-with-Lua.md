@@ -1,3 +1,5 @@
+<p align=center> ⚠️ _The following content it's still under construction._ ⚠️ </p>
+
 The **LaMancha Engine** integrates _Lua 5.4_ as an optional lightweight scripting layer for gameplay logic, data-driven behaviors, and rapid iteration. It allows you to mix C++ performance with Lua flexibility, while maintaining full control over execution and memory management.
 
 Lua integration is designed to be:
