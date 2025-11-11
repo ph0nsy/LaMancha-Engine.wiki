@@ -35,6 +35,47 @@ cd LaMancha-Engine
 |:------:|:-------:|:-------:|:-------:|:-----------:| 
 | <img alt="Linux" align=center src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"> <img alt="Windows" align=center src="https://img.shields.io/badge/Windows-0078D6.svg?style=for-the-badge&logo=data:image/png%2bxml;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAQAAABecRxxAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfoBh4XDC5gTxF1AAAEt0lEQVR42u3dsQ2DMBCG0TNiJXaApSiyR+YwO6TMDJnjWIAC0lg6vddf88v6WrfMoLqjbc+PssdquuomE4AAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIAjDHH2wjlff+6OuJnOgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA+1p2I5T3afvzo3zFYrrq5liNwKXF26jP78AgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAIgAlAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAGOQHLshFV6K14LgAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNC0wNi0zMFQyMzoxMjo0NiswMDowMOA+OTsAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjQtMDYtMzBUMjM6MTI6NDYrMDA6MDCRY4GHAAAAAElFTkSuQmCC&logoColor=white"> | Quad-core minimum | OpenGL ES 2.0+ | Minimum 1 GB | Sufficient for engine and assets |
 
+### Expected Performance
+
+#### CPU & FPS
+
+| **Operation** | **Duration** | **Notes** |
+|:--------------|:-------------|:---------:|
+| Input Poll | 50–100 µs | Direct memory read or ioctl |
+| [ECS](## "Entity-Component System") Update (1k entities) | 1.5–2.0 ms | Optimized SoA layout |
+| Lua Poll | 0.2–0.4 ms | Depends on script complexity |
+| Render Submit (100 draw calls) | 4–6 ms | OpenGL ES 3.2 calls |
+| Frame Allocator Reset | <0.1 ms | O(1) pointer reset |
+| Logging Write (async) | <0.05 ms | Fully buffered |
+| Garbage Collector | 0.5–1 ms (background) | Fully Asynchronous |
+| Asset Streaming (IO Thread) | Background | Non-blocking |
+
+If the total frame budget for 60 fps is 16.6 ms and the average frame time is between 9 and 12 ms, this means the theoretical max fps ranges from 85 to 95 fps (VSync-off, GPU-bound).
+
+#### Memory Footprint
+
+| **Subsystem** | **Allocated** | **Notes** |
+|:--------------|:--------------|:---------:|
+| Core Engine | 1–2 MB | Includes [ECS](## "Entity-Component System"), logging, configs |
+| Renderer (OpenGL ES buffers) | 3–5 MB | Framebuffers, shaders, meshes |
+| Assets (Arena) | 20–40 MB | Textures, models, audio (varies) |
+| Garbage Collector | 1–2 MB | Metadata, handle tables, <img alt=_Lua_ align=center src='https://img.shields.io/badge/Lua-2C2D72?logo=lua&logoColor=white'/> [VM](## "Virtual Machine") |
+| Temporary (Frame allocator) | 1–2 MB | Per-frame buffers |
+| Total Typical Runtime | 30–50 MB RAM | - |
+
+> The lightweight [GC](## "Garbage Collector") is an engine-wide incremental garbage collector that reclaims memory from [ECS](## "Entity-Component System"), Lua [VM](## "Virtual Machine"), and asset handles without introducing stalls.
+
+#### Memory Bandwidth & Cache Utilization
+
+| **Metric** | **Expected** | **Notes** |
+|:-----------|:-------------|:---------:|
+| L1 Hit Rate | >90 % | Small working sets ([ECS](## "Entity-Component System"), input) fit easily |
+| L2 Hit Rate | 70–80 % | Slight contention between 4 threads |
+| Memory Bandwidth | <200 MB/s | Below LPDDR3 limit (~2.1 GB/s) |
+| [GC](## "Garbage Collector") / Logging | <1 % frame time | Mostly background activity |
+
+> This section is purely theoretical until there is enough implemented to actually test for benchmarks.
+
 ### Miscellaneous Information
 * Engine builds are Makefile-based
 * Logging is handled **asynchronously** via _spdlog_
