@@ -161,15 +161,31 @@ The LaMancha Engine follows a fully event-driven architecture — every subsyste
 | Type | Origin | Destination | Frequency | Example |
 |:----:|:------:|:-----------:|:---------:|:-------:|
 | **InputEvent** | Input System | Logic Thread | High (per frame) | ButtonPress, AnalogChange |
-| **LogicEvent** | Game Logic | Renderer, Audio, Scripting | Variable | PlayerDied, ItemCollected |
+| **LogicEvent** | Game Logic | Renderer, Audio, Scripting | Variable | PlayerDied, ItemCollected (can be user-created) |
 | **AssetEvent** | Asset Manager | Logic/Renderer | Medium | TextureLoaded, ShaderCompiled |
 | **SystemEvent** | Engine Core | All | Rare | Shutdown, GCComplete |
 
 ### Implementation
 
 ## Entity-Component-System (ECS)
+The ECS implementation is built for speed, simplicity, and memory locality — heavily inspired by rlyeh’s lightweight ECS and EnTT, but reduced to essentials.
+
+### Core Concepts
+
+* **Entity**: 32-bit handle (ID + generation).
+* **Component Pools**: Contiguous arrays of structs, one per component type.
+* **Systems**: Stateless update functions operating on matching components.
+
+### Memory Model
+
+* Each component pool is allocated from a Pool Allocator, ensuring:
+* No per-component heap allocations.
+* Tight SoA (Structure of Arrays) layout for SIMD-friendly iteration.
+* O(1) add/remove for entities.
 
 ### Implementation
+
+> The Logic Thread processes ECS updates sequentially to avoid cache thrashing, while rendering consumes a snapshot of the ECS state via double-buffering.
 
 ## Rendering Pipeline Overview
 The **Rendering Pipeline** is designed to be minimal yet flexible, tailored for _OpenGL ES 2.0_ (the target of **R36S**’s Mali GPU).
