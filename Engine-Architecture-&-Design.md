@@ -41,10 +41,10 @@ This section provides a detailed reference for all external libraries used in _L
 
 ### Key Design Considerations:
 
-* _Lightweight & minimal heap usage_ – Most libraries are header-only or manage memory predictably.
-* _Cross-platform_ – Ensures uniform APIs across Linux, Windows, and embedded targets (e.g., R36S).
-* _Tooling support without bloat_ – Avoids GUI libraries like ImGui for development tools to keep engine runtime footprint minimal.
-* _Performance-conscious_ – Threaded asset loading, logging, and ECS systems minimize frame stalls.
+* **Lightweight & minimal heap usage** – Most libraries are header-only or manage memory predictably.
+* **Cross-platform** – Ensures uniform APIs across Linux, Windows, and embedded targets (e.g., R36S).
+* **Tooling support without bloat** – Avoids GUI libraries like ImGui for development tools to keep engine runtime footprint minimal.
+* **Performance-conscious** – Threaded asset loading, logging, and ECS systems minimize frame stalls.
 
 > **Examples for Alternatives**: _tinyfiledialogs_ could be swapped with _ImGui_ file dialogs, but _ImGui_ would introduce additional rendering, input handling, and runtime overhead. Tinyfiledialogs is intentionally lightweight to support development tools without affecting the main engine.
 
