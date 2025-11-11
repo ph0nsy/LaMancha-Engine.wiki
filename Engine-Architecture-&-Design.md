@@ -1,3 +1,5 @@
+<p align=center> ⚠️ _The following content it's still under construction._ ⚠️ </p>
+
 The **LaMancha Engine** is designed for performance, modularity, and low memory overhead, particularly targeting low-end devices like the **R36S**. Its architecture is optimized for predictable memory usage, asynchronous operations, and lightweight rendering. 
 
 Thus, the design philosophy followed for the development of this engine could be summarized with the following key points:
