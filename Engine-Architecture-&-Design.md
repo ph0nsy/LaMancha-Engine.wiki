@@ -212,6 +212,15 @@ The ECS implementation is built for speed, simplicity, and memory locality — h
 
 > The Logic Thread processes ECS updates sequentially to avoid cache thrashing, while rendering consumes a snapshot of the ECS state via double-buffering.
 
+## Input System
+LaMancha Engine features a custom input system designed for low memory overhead and high performance. The system leverages bitwise operations and compact storage to track input state efficiently.
+
+### Key Concepts
+
+### Features
+
+### Implementation
+
 ## Rendering Pipeline Overview
 The **Rendering Pipeline** is designed to be minimal yet flexible, tailored for _OpenGL ES 2.0_ (the target of **R36S**’s Mali GPU).
 
