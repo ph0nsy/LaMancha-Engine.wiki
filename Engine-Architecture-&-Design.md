@@ -146,9 +146,8 @@ struct FrameAllocator : public Arena {
 A **Memory Zone** is a high-level abstraction representing one or more allocators dedicated to a subsystem or thread. Each zone manages its own allocators (e.g., one Arena + one Pool) and ensures no cross-thread heap contention. Each thread might own one Memory Zone, isolating memory access and making cleanup deterministic. This pattern echoes _NUMA-aware design_, scaled down for embedded or console systems.
 
 ## Event-Driven Architecture
-Event-Driven Architecture
 
-The LaMancha Engine follows a fully event-driven architecture — every subsystem communicates through messages and signals, ensuring loose coupling and predictable performance even on constrained devices like the R36S.
+The _LaMancha Engine_ follows a fully event-driven architecture — every subsystem communicates through messages and signals, ensuring loose coupling and predictable performance even on constrained devices like the R36S.
 
 ### Design Goals
 
