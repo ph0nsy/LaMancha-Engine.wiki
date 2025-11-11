@@ -18,7 +18,7 @@ cd LaMancha-Engine
 ./Builds/Demo
 ```
 
-**Configure projects by using `/Tools/ProjectConfigurator` or directly modifying `project.ini` and `input.ini` in `/Game/Config/`**
+**Create a new project** by using `/Tools/ProjectCreator` or **configure an already existing project** by using `/Tools/ProjectConfigurator` (or directly modifying `project.ini` and `input.ini` in `/Game/Config/`).
 
 ## Technical Information
 ### Features
