@@ -1,4 +1,4 @@
-<p align=center> 🛑 ***The content described in this section has not yet been implemented*** 🛑 </p>
+<p align=center> 🛑 The content described in this section has not yet been implemented 🛑 </p>
 <p align=center> ⚠️ _The following content it's still under construction._ ⚠️ </p>
 
 The Tools suite in the **LaMancha Engine** provides development utilities for building, packaging, profiling, and visually scripting cinematic sequences. These tools are designed to run both natively on desktop (for development) and on embedded systems like the **R36S**, depending on capability and interface. Each tool integrates tightly with the engine’s file and asset systems while maintaining modular, standalone operation — meaning you can run them separately without the entire runtime.
