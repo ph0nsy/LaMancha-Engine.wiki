@@ -22,6 +22,36 @@ Thus, the design philosophy followed for the development of this engine could be
 | **Logging** | Utility | LogBuffer | Ring | Continuous | Async log writes |
 | **Garbage Collector** | Utility | GCHeap | Pool | Continuous | Object cleanup |
 
+## Engine Dependencies
+This section provides a detailed reference for all external libraries used in _LaMancha Engine_. It includes rationale, memory/footprint considerations, and optional alternatives for contributors.
+
+| Library | Purpose | Rationale / Notes |
+|:-------:|:-------:|:-----------------:|
+| **chrono** _(C++ standard)_ | High-resolution timers for frame timing, delta time, and profiling | Standard, no external dependency, lightweight and precise |
+| **glad** | OpenGL/GLES function loader | Enables cross-platform rendering without heavy wrappers; header-only; runtime resolves API function pointers |
+| **glfw** | Window, input, and OpenGL context management | Lightweight, portable, provides joystick, keyboard, and mouse input; simpler than SDL for this use-case |
+| **glm** | Math library (vectors, matrices, quaternions) | Header-only, GLSL-style API, no runtime allocations, ideal for transforms and camera math |
+| **inih** | INI parser for configuration | Dependency-free, small, fast, and human-readable; supports project.ini and `input.ini` |
+| **lua** (5.4) | Embedded scripting VM | Optional scripting; allows dynamic game logic without recompiling; integrates with ECS and cinematic systems |
+| **miniz** | Compression/decompression | Single-header zlib-compatible library; used for asset streaming and packaged resources |
+| **spdlog** | High-performance async logging | Thread-safe, minimal overhead, supports .log and .txt; integral to background profiling and GC diagnostics |
+| **stb** | Image/audio loaders (stb_image, stb_vorbis, etc.) | Lightweight single-header utilities; avoids large engine dependencies for basic asset formats |
+| **thread-pool** | Dispatch background tasks | Lightweight C++ thread pool; used for asynchronous asset loading, GC sweeps, profiling tasks |
+| **tinyfiledialogs** | Native file dialogs & message boxes | Provides cross-platform UI for tools (ProjectConfigurator, AssetPacker) without requiring full GUI frameworks like ImGui |
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
+### Key Design Considerations:
+
+* _Lightweight & minimal heap usage_ – Most libraries are header-only or manage memory predictably.
+* _Cross-platform_ – Ensures uniform APIs across Linux, Windows, and embedded targets (e.g., R36S).
+* _Tooling support without bloat_ – Avoids GUI libraries like ImGui for development tools to keep engine runtime footprint minimal.
+* _Performance-conscious_ – Threaded asset loading, logging, and ECS systems minimize frame stalls.
+
+> **Examples for Alternatives**: _tinyfiledialogs_ could be swapped with _ImGui_ file dialogs, but _ImGui_ would introduce additional rendering, input handling, and runtime overhead. Tinyfiledialogs is intentionally lightweight to support development tools without affecting the main engine.
+
 ## Thread Model
 
 | **Subsystem** | **Core Affinity** | **Responsibilities** | **Zone** | 
