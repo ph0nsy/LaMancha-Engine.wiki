@@ -39,10 +39,6 @@ This section provides a detailed reference for all external libraries used in _L
 | **thread-pool** | Dispatch background tasks | Lightweight C++ thread pool; used for asynchronous asset loading, GC sweeps, profiling tasks |
 | **tinyfiledialogs** | Native file dialogs & message boxes | Provides cross-platform UI for tools (ProjectConfigurator, AssetPacker) without requiring full GUI frameworks like ImGui |
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-
 ### Key Design Considerations:
 
 * _Lightweight & minimal heap usage_ – Most libraries are header-only or manage memory predictably.
