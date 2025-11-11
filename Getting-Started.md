@@ -94,7 +94,7 @@ _PortMaster_ is _ArkOS_’s management tool for custom executables and ports:
 > _PortMaster_ provides a convenient menu and metadata support (icon, description) for easier testing of multiple builds.
 
 #### Tips
-* For frequent iteration, SSH is fastest as you can update files without removing SD cards.
-* Always match architecture: R36S uses ARMv8-A (AArch64); ensure your cross-compilation target is compatible.
+* For frequent iteration, _SSH_ is fastest as you can update files without removing SD cards.
+* Always match architecture: **R36S** uses _ARMv8-A (AArch64)_; ensure your cross-compilation target is compatible.
 * If you enable Lua scripting, ensure all `.lua` files are included in the streamed build.
 * Use a small SD card copy for quick tests and only push large assets when necessary.
