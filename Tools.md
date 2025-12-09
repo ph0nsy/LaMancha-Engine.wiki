@@ -2,7 +2,7 @@
 <p align=center> ⚠️ _The following content it's still under construction._ ⚠️ </p>
 
 | Tool | Purpose | Shortcut | Typical I/O | Notes / Integration |
-|:----:|:-------:|:-----------:|:-------------------:|
+|:----:|:-------:|:--------:|:-----------:|:-------------------:|
 | Project Manager |  |  |  |  |
 | Project Configurator |  |  |  |  |
 | Game Terminal |  |  |  |  |
