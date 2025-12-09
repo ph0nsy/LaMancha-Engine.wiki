@@ -76,10 +76,10 @@ This section provides a detailed reference for all external libraries used in _L
 
 | **Subsystem** | **Core Affinity** | **Responsibilities** | **Zone** | 
 |:--------------|:-----------------:|:--------------------:|:---------| 
-| **Main Thread** | Core 0 | Poll input, update timing, execute render pipeline (OpenGL context owner) | `FrameAllocator`, `RenderArena` — Transient GPU data (framebuffers, matrices, draw lists); freed every frame | 
-| **Logic Thread** | Core 1 | Runs [ECS](## "Entity-Component System") systems, AI, game logic, Lua polling, project manager | `ECSPools`, `ScriptArena` — Game logic, components, Lua variables — stable, long-lived memory | 
-| **Asset Thread** | Core 2 | Handles asset loading, decompression, background resource prep | `IOArena` — Streaming assets — often temporary or bulk freed after load | 
-| **Utility Thread** | Core 3 | Async _spdlog_ writes, [GC](## "Garbage Collector") sweeps, performance profiling | `LogBuffers`, `GCHeap` — Buffers for log messages, small allocations for background [GC](## "Garbage Collector") and profiling data |
+| **Main Thread** | Core 0 | Poll input, update timing, execute render pipeline (OpenGL context owner) | `FrameAllocator`, `RenderArena` - Transient GPU data (framebuffers, matrices, draw lists); freed every frame | 
+| **Logic Thread** | Core 1 | Runs [ECS](## "Entity-Component System") systems, AI, game logic, Lua polling, project manager | `ECSPools`, `ScriptArena` - Game logic, components, Lua variables (stable, long-lived memory) | 
+| **Asset Thread** | Core 2 | Handles asset loading, decompression, background resource prep | `IOArena` - Streaming assets (often temporary or bulk freed after load) | 
+| **Utility Thread** | Core 3 | Async _spdlog_ writes, [GC](## "Garbage Collector") sweeps, performance profiling | `LogBuffers`, `GCHeap` - Buffers for log messages, small allocations for background [GC](## "Garbage Collector") and profiling data |
 
 Each _Zone_ is a thread-local memory region managed by custom allocators (Arena, Pool, or Frame). This avoids cross-thread heap contention, improves cache locality, and allows O(1) cleanup.
 
@@ -115,15 +115,15 @@ On the R36S (with its small cache and limited RAM), cache contention and heap lo
 
 ### Memory Zones and Allocators
 #### TL;DR
-| Allocator | Lifetime | Typical Usage | Thread Safety | Free Model | Reset Time | Example Engine | References |
-|:---------:|:--------:|:-------------:|:-------------:|:----------:|:----------:|:--------------:|:----------:|
-| **Arena** | Medium | Streaming, temporary buffers | Thread-local | All-at-once | O(1) | Doom 3, Uncharted 4 | “Game Engine Architecture” by Jason Gregory (3rd Edition, Chapter 15); Casey Muratori — Handmade Hero: Day 30 - Linear Allocators; Naughty Dog Tech Blog: Memory Management in Uncharted 4 (2016) |
-| **Pool** | Long | ECS components, small objects | Thread-local | Individual | O(1) | Unreal, idTech 5 | Game Programming Patterns — “Object Pool” by Robert Nystrom (2014); Unreal Engine Memory Management Overview; id Tech 4 Source Code — idBlockAlloc / idDynamicBlockAlloc |
-| **Frame** | Short (per frame) | Rendering, transient math | Thread-local | All-at-once | O(1/frame) | Frostbite, Naughty Dog | Insomniac Games GDC 2019: “Practical Memory Management for Games”; Naughty Dog: “Frame-Based Allocations” in The Last of Us (GDC 2014); EA’s Frostbite Engine Technical Overview (DICE, 2018) |
-| **Zone** | Permanent (thread lifetime) | Subsystem memory grouping | Thread-exclusive | N/A | N/A | Unity DOTS (chunk allocator) |  id Software’s “Zone Memory Allocator” (DOOM 1993 Source Code) — this is where the term zone originated; Unreal Engine: Memory Zones and Pools (UE5 Source, FMallocBinned2); “Memory Management in Games” — GDC Vault 2018, Insomniac Games |
+| Allocator | Lifetime | Typical Usage | Thread Safety | Free Model | Reset Time | References |
+|:---------:|:--------:|:-------------:|:-------------:|:----------:|:----------:|:-----------|
+| **Arena** | Medium | Streaming, temporary buffers | Thread-local | All-at-once | O(1) | <ul><li>“Game Engine Architecture” by Jason Gregory (3rd Edition, Ch 15)</li><li>Casey Muratori - Handmade Hero: Day 30 - Linear Allocators</li><li>Naughty Dog Tech Blog: Memory Management in Uncharted 4</li></ul> |
+| **Pool** | Long | ECS components, small objects | Thread-local | Individual | O(1) | <ul><li>Game Programming Patterns - “Object Pool” by Robert Nystrom</li><li>Unreal Engine Memory Management Overview</li><li>id Tech 4 Source Code - idBlockAlloc / idDynamicBlockAlloc</li></ul> |
+| **Frame** | Short (per frame) | Rendering, transient math | Thread-local | All-at-once | O(1/frame) | <ul><li>Insomniac Games GDC 2019: “Practical Memory Management for Games”</li><li>Naughty Dog: “Frame-Based Allocations” in The Last of Us</li><li>EA’s Frostbite Engine Technical Overview</li></ul>|
+| **Zone** | Permanent (thread lifetime) | Subsystem memory grouping | Thread-exclusive | N/A | N/A | <ul><li>id Software’s “Zone Memory Allocator” (DOOM 1993 Source Code) [this is where the term zone originated]</li><li>Unreal Engine: Memory Zones and Pools (UE5 Source, FMallocBinned2)</li><li>“Memory Management in Games” - Insomniac Games</li></ul> |
 
 #### Arena
-An **Arena Allocator** (also known as a Region or Linear Allocator) pre-allocates a large, contiguous block of memory and doles it out sequentially. There are no individual frees — you can only reset the entire arena when all allocations become invalid. 
+An **Arena Allocator** (also known as a Region or Linear Allocator) pre-allocates a large, contiguous block of memory and doles it out sequentially. There are no individual frees, you can only reset the entire arena when all allocations become invalid. 
 
 **Advantages**: 
 * O(1) allocation 
@@ -219,13 +219,13 @@ A **Memory Zone** is a high-level abstraction representing one or more allocator
 
 ## Event-Driven Architecture
 
-The _LaMancha Engine_ follows a fully event-driven architecture — every subsystem communicates through messages and signals, ensuring loose coupling and predictable performance even on constrained devices like the R36S.
+The _LaMancha Engine_ follows a fully event-driven architecture. Every subsystem communicates through messages and signals, ensuring loose coupling and predictable performance even on constrained devices like the R36S.
 
 ### Design Goals
 
 * No direct dependencies between systems.
 * Lock-free, single-writer/multi-reader message queues.
-* Lightweight data payloads — events carry just IDs or pointers, not full structs.
+* Lightweight data payloads. Events carry just IDs or pointers, not full structs.
 
 ### Event Types
 
@@ -239,7 +239,7 @@ The _LaMancha Engine_ follows a fully event-driven architecture — every subsys
 ### Implementation
 
 ## Entity-Component-System (ECS)
-The ECS implementation is built for speed, simplicity, and memory locality — heavily inspired by rlyeh’s lightweight ECS and EnTT, but reduced to essentials.
+The ECS implementation is built for speed, simplicity, and memory locality; heavily inspired by rlyeh’s lightweight ECS and EnTT, but reduced to essentials.
 
 ### Core Concepts
 
@@ -281,19 +281,19 @@ The **Rendering Pipeline** is designed to be minimal yet flexible, tailored for 
 * Double-buffered command lists for parallel logic/rendering.
 * Single UBO per draw for low CPU overhead.
 * Batching-friendly render groups by material ID.
-* Static shader binding — GLSL programs precompiled on startup, avoiding runtime reflection.
+* Static shader binding. GLSL programs precompiled on startup, avoiding runtime reflection.
 * Optional depth pre-pass for overdraw reduction.
 <!--
 ### Rendering Flow
 <div align=center><img width=50% alt="RenderingSequenceDiag" src="https://github.com/user-attachments/assets/684c2d45-b7f7-4ff2-a82e-ca547144846a" /></div>
 
-> Lighting uses a **simple deferred light accumulation pass with a maximum of 8 dynamic lights** — calculated per-pixel in a lightweight fragment shader. Shadows are optional and projected analytically for performance.
+> Lighting uses a **simple deferred light accumulation pass with a maximum of 8 dynamic lights**: calculated per-pixel in a lightweight fragment shader. Shadows are optional and projected analytically for performance.
 -->
 
 ### Implementation
 
 ## Scripting and Lua Integration
-Lua acts as the extension layer of the engine — driving gameplay, events, and UI scripts.
+Lua acts as the extension layer of the engine, driving: gameplay, events, and UI scripts.
 
 ### Virtual Machine Overview
 The runtime environment that executes Lua bytecode. The engine embeds it as a single global context, isolated from system threads.
