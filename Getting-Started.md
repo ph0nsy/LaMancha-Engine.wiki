@@ -19,22 +19,21 @@ cd LaMancha-Engine
 ./Builds/Demo
 ```
 
-**Create a new project** by using `/Tools/ProjectCreator` or **configure an already existing project** by using `/Tools/ProjectConfigurator` (or directly modifying `project.ini` and `input.ini` in `/Game/Config/`).
-
 ## Technical Information
 ### Features
 * Lightweight & fast, with minimal heap allocations and event-driven architecture
 * Event-driven input & gameplay
-* Cross-platform rendering via OpenGL ES 2.0+ (_GLAD_ + _GLM_)
 * Asynchronous tasks via _thread-pool_ (asset loading, logging, profiling)
 * Custom STL-free Entity-Component System (ECS)
 * Optional _Lua_ 5.4 scripting support
+<!--* Cross-platform rendering via OpenGL ES 2.0+ (_GLAD_ + _GLM_)-->
 
 ### Requirements
 | **OS** | **CPU** | **GPU** | **RAM** | **Storage** |
 |:------:|:-------:|:-------:|:-------:|:-----------:| 
 | <img alt="Linux" align=center src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"> <img alt="Windows" align=center src="https://img.shields.io/badge/Windows-0078D6.svg?style=for-the-badge&logo=data:image/png%2bxml;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAQAAABecRxxAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfoBh4XDC5gTxF1AAAEt0lEQVR42u3dsQ2DMBCG0TNiJXaApSiyR+YwO6TMDJnjWIAC0lg6vddf88v6WrfMoLqjbc+PssdquuomE4AAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAgAAAAgAIACAAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIAjDHH2wjlff+6OuJnOgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA+1p2I5T3afvzo3zFYrrq5liNwKXF26jP78AgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAIgAlAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAGOQHLshFV6K14LgAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNC0wNi0zMFQyMzoxMjo0NiswMDowMOA+OTsAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjQtMDYtMzBUMjM6MTI6NDYrMDA6MDCRY4GHAAAAAElFTkSuQmCC&logoColor=white"> | Quad-core minimum | OpenGL ES 2.0+ | Minimum 1 GB | Sufficient for engine and assets |
 
+<!--
 ### Expected Performance
 
 #### CPU & FPS
@@ -76,6 +75,7 @@ If the total frame budget for 60 fps is 16.6 ms and the average frame time is be
 
 > This section is purely theoretical until there is enough implemented to actually test for benchmarks.
 
+-->
 ### Miscellaneous Information
 * Engine builds are Makefile-based
 * Logging is handled **asynchronously** via _spdlog_
@@ -98,20 +98,20 @@ There are multiple ways to get your builds running on the R36S device:
 #### Via SSH or USB Cable
 
 1. **Enable SSH on the device**: Connect to the **R36S** via Wi-Fi or USB and enable SSH in the _ArkOS_ settings and note down the device’s IP address.
-
-2. **Copy build files**: Use scp (Linux/macOS) or WinSCP (Windows) to transfer your compiled binary and asset folders:
+2. **Connect to the R36S terminal**: Use Putty or a similar tool to access the R36S terminal (by default user and password are _"ark"_).
+3. **Copy build files**: Transfer your compiled binary and asset folders:
 ```bash
 scp -r ./Builds/Demo user@<R36S_IP>:/home/ark/LaManchaDemo/
 ```
-> Replace <R36S_IP> with the device’s actual IP and user with your username (usually ark).
+> Replace <R36S_IP> with the device’s actual IP and user with your username (usually _"ark"_).
 
-3. **Set execution permissions**:
+4. **Set execution permissions**:
 ```bash
 ssh user@<R36S_IP>
 chmod +x /home/ark/LaManchaDemo/Demo
 ```
 
-4. **Run the build**:
+5. **Run the build**:
 ```bash
 ./LaManchaDemo/Demo
 ```
