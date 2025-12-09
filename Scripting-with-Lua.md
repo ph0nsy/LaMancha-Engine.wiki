@@ -19,11 +19,11 @@ Lua integration is designed to be:
 | ScriptSystem | ECS system that executes Lua update hooks | Indirect via ECS | Runs per-frame updates on entities with Lua scripts |
 
 Each game instance can run a single Lua state shared across all scripts, ensuring deterministic behavior and low memory use.
-
+<!--
 ## Engine-Side Lua Lifecycle
 
 <img alt="LuaFlowSequenceDiag" src="https://github.com/user-attachments/assets/f74a49ae-832e-4f4f-8a04-dce0a30f1319" />
-
+-->
 ## Using Lua in Your Project
 Lua integration is built to make scripting simple. You can create behaviors, interact with entities, and define events without rebuilding the engine.
 
