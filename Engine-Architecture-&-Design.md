@@ -1,16 +1,12 @@
 <p align=center> 🛑 The content described in this section has not yet been implemented 🛑 </p>
 <p align=center> ⚠️ _The following content it's still under construction._ ⚠️ </p>
 
-The **LaMancha Engine** is designed for performance, modularity, and low memory overhead, particularly targeting low-end devices like the **R36S**. Its architecture is optimized for predictable memory usage, asynchronous operations, and lightweight rendering. 
-
-Thus, the design philosophy followed for the development of this engine could be summarized with the following key points:
+The **LaMancha Engine** is designed for performance, modularity, and low memory overhead, particularly targeting low-end devices like the **R36S**. Its architecture is optimized for predictable memory usage, asynchronous operations, and lightweight rendering; summarized with the following key points:
 
 * **Lightweight**: Only includes essential libraries and subsystems.
 * **Asynchronous-first**: Heavy operations run off the main thread.
 * **Cache-conscious**: SoA layout, thread-local zones, and transient allocators improve CPU efficiency.
 * **Modular**: Each subsystem (Renderer, ECS, Lua, Input, Asset Manager) is self-contained and swappable.
-
-> This section provides a central reference for contributors to understand the engine’s architecture, reducing clutter in the README while giving full insight into threading, memory management, and system design.
 
 ## TL;DR
 
@@ -48,11 +44,11 @@ The Rockchip RK3326 inside the **R36S** is this engine's target for a 4-thread l
 * **No Active Cooling:** Thermal limit is ~2.5 W 
 	* Throttling risk if CPU stays >80% → Offload heavy logic or rendering to async threads; maintain ~70% CPU load.
 
-> This engine has been developed with the **R36S** and similar low-end systems in mind; this means that, while allowing cross-platform builds is an important goal of the engine, the main focus is this system.
+> This engine's been developed with the **R36S** and similar low-end systems in mind; this means that, while allowing cross-platform builds is an important goal of the engine, the main focus is this system.
 
 ## Engine Dependencies
 This section provides a detailed reference for all external libraries used in _LaMancha Engine_. It includes rationale, memory/footprint considerations, and optional alternatives for contributors.
-
+<!--
 | Library | Purpose | Rationale / Notes |
 |:-------:|:-------:|:-----------------:|
 | **chrono** _(C++ standard)_ | High-resolution timers for frame timing, delta time, and profiling | Standard, no external dependency, lightweight and precise |
@@ -75,7 +71,7 @@ This section provides a detailed reference for all external libraries used in _L
 * **Performance-conscious** – Threaded asset loading, logging, and ECS systems minimize frame stalls.
 
 > **Examples for Alternatives**: _tinyfiledialogs_ could be swapped with _ImGui_ file dialogs, but _ImGui_ would introduce additional rendering, input handling, and runtime overhead. Tinyfiledialogs is intentionally lightweight to support development tools without affecting the main engine.
-
+-->
 ## Thread Model
 
 | **Subsystem** | **Core Affinity** | **Responsibilities** | **Zone** | 
@@ -104,11 +100,11 @@ On the R36S (with its small cache and limited RAM), cache contention and heap lo
 | MicroSD storage (slow random access) | Asynchronous IO with streaming arenas prevents frame stalls |
 
 > In effect, it’s a manual version of _NUMA-aware allocation_, scaled down to an embedded device.
-
+<!--
 ### Thread Execution Flow 
 
 <img alt="ThreadSequenceDiag" src="https://github.com/user-attachments/assets/40772edf-8c28-43ac-a7c3-167aa793e673" />
-
+-->
 ### Synchronization Model 
 
 * Lock-free queues for event passing. 
@@ -287,11 +283,10 @@ The **Rendering Pipeline** is designed to be minimal yet flexible, tailored for 
 * Batching-friendly render groups by material ID.
 * Static shader binding — GLSL programs precompiled on startup, avoiding runtime reflection.
 * Optional depth pre-pass for overdraw reduction.
-
+<!--
 ### Rendering Flow
 <div align=center><img width=50% alt="RenderingSequenceDiag" src="https://github.com/user-attachments/assets/684c2d45-b7f7-4ff2-a82e-ca547144846a" /></div>
 
-<!--
 > Lighting uses a **simple deferred light accumulation pass with a maximum of 8 dynamic lights** — calculated per-pixel in a lightweight fragment shader. Shadows are optional and projected analytically for performance.
 -->
 
@@ -330,10 +325,11 @@ The **Garbage Collector** in _LaMancha Engine_ is a hybrid, **lightweight, incre
 | **Asset Loader** | IOArena | Bulk release on unload | Queued in GC |
 | **Logging & Profiling** | LogBuffers | Ring overwrite | Periodic cleanup |
 
+<!--
 ### Lifecycle
 
 <div align=center><img width=50% alt="GCLifecycle" src="https://github.com/user-attachments/assets/03aac1e5-c918-44b8-8288-c82457c26a6d" /></div>
-
+-->
 ### Key Features
 * **Incremental Step Execution**: GC work is distributed across multiple frames.
 * **Adaptive Step Budget**: Automatically adjusts based on average frame time.
