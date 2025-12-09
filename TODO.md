@@ -250,7 +250,7 @@ Platformer prototype complete (one of the example projects) with custom shaders 
 - 🔲 Runs 8h without crashes/leaks
 
 ### Validate
-Third party expands platformer example with extra level and creates build for all supported platforms. 
+Third party expands platformer example with extra level and creates build for all supported platforms 
 
 # Possible Risks
 
