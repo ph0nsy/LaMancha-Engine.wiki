@@ -12,11 +12,12 @@ cd LaMancha-Engine
 **Build the engine (Makefile-based) by running:** 
 | **Pure <img alt="_C++_" align=center src="https://img.shields.io/badge/C++-%2300599C.svg?logo=c%2B%2B&logoColor=white"/>** | **<img alt="_C++_" align=center src="https://img.shields.io/badge/C++-%2300599C.svg?logo=c%2B%2B&logoColor=white"/> & <img alt=_Lua_ align=center src='https://img.shields.io/badge/Lua-2C2D72?logo=lua&logoColor=white'/>** | 
 |:--------------:|:----------------:| 
-| `make` | `make USE_LUA=1` | 
+| `cmake` | `cmake USE_LUA=1` | 
+> This is not correct
 
 **Test installation by running a demo project:**
 ```bash
-./Builds/Demo
+./LaManchaProjects/ExampleProject/ExampleProject
 ```
 
 ## Technical Information
