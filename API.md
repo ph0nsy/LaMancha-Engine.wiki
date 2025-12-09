@@ -9,7 +9,7 @@
 ├── 📁 LaManchaProjects/Game/	→ Game logic, scripts, assets, configs, buids
 ├── 📁 LaManchaPromo/		→ Press-kit and brand related files
 ├── 📁 CMake/			→ Build related files
-└── 📜 CMakeList.txt		→ Engine packaging/build for CMake
+└── 📜 CMakeList.txt		→ Engine packaging/build file for CMake
 ```
 
 ## <img alt=_C++_ align=center src="https://img.shields.io/badge/C++-%2300599C.svg?logo=c%2B%2B&logoColor=white"/> C++ API
