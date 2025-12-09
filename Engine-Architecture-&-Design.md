@@ -79,7 +79,7 @@ This section provides a detailed reference for all external libraries used in _L
 | **Main Thread** | Core 0 | Poll input, update timing, execute render pipeline (OpenGL context owner) | `FrameAllocator`, `RenderArena` - Transient GPU data (framebuffers, matrices, draw lists); freed every frame | 
 | **Logic Thread** | Core 1 | Runs [ECS](## "Entity-Component System") systems, AI, game logic, Lua polling, project manager | `ECSPools`, `ScriptArena` - Game logic, components, Lua variables (stable, long-lived memory) | 
 | **Asset Thread** | Core 2 | Handles asset loading, decompression, background resource prep | `IOArena` - Streaming assets (often temporary or bulk freed after load) | 
-| **Utility Thread** | Core 3 | Async _spdlog_ writes, [GC](## "Garbage Collector") sweeps, performance profiling | `LogBuffers`, `GCHeap` - Buffers for log messages, small allocations for background [GC](## "Garbage Collector") and profiling data |
+| **Utility Thread** | Core 3 | Async log writes, [GC](## "Garbage Collector") sweeps, performance profiling | `LogBuffers`, `GCHeap` - Buffers for log messages, small allocations for background [GC](## "Garbage Collector") and profiling data |
 
 Each _Zone_ is a thread-local memory region managed by custom allocators (Arena, Pool, or Frame). This avoids cross-thread heap contention, improves cache locality, and allows O(1) cleanup.
 
