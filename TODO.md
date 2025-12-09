@@ -4,9 +4,10 @@
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| Data Structures / Type definitions | Critical |  | Most Systems | 0% |
+| Specialized Custom Data Structures / Type Definitions | Critical |  | Most Systems | 0% |
 | INI Parser | Critical |  | Most Systems | 10% |
 | Memory Allocators / Zones | Critical |  | ECS, Rendering, Assets | 0% |
+| Multithread Structure | Critical | Memory | ECS, Rendering, Assets | 0% |
 | Logging System | Critical | INI Parser | Debugging, Profiling | 0% |
 | CMake Dependency System | Critical |  | Build System | 0% |
 | Backend Abstraction (GLFW/DRM) | Critical | INI Parser | Rendering, Input | 0% |
@@ -59,7 +60,7 @@ Empty loop boots on all platforms with memory zones functional
 | Rendering Pipeline (2D) | Critical | Backend, Memory | Visuals | 0% |
 | Texture Loading (stb_image) | Critical | Rendering | Sprites | 0% |
 | Sprite Rendering | Critical | Rendering, ECS | Visuals | 0% |
-| Asset Manager (Basic) | Critical | Memory, I/O Thread | Assets | 0% |
+| Asset Manager (Basic) | Critical | Memory, Multithread | Assets | 0% |
 | Lua Integration (VM) | Critical | Memory | Scripting | 0% |
 | Lua Bindings (Core) | Critical | Lua VM, ECS | Gameplay | 0% |
 | Audio System (OpenAL) | High | Assets Manager | Sound | 0% |
