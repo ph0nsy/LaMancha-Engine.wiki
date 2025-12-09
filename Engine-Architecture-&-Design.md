@@ -359,5 +359,6 @@ The GC is organized into three layers:
 
 Each frame, a **GC tick** occurs on the **Utility Thread**, performing limited cleanup steps.
 This prevents spikes, ensures consistent frame pacing, and allows systems to yield control mid-cycle.
-
+<!--
 ### Implementation
+-->
