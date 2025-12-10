@@ -99,7 +99,7 @@ function onUpdate(dt)
 end
 ```
 
-- 🔲 Renders 5000 sprites at 60 FPS (R36S)
+- 🔲 Renders 500 sprites at 60 FPS (R36S)
 - 🔲 Runs Lua scripts with <1ms overhead
 - 🔲 Loads assets asynchronously (no frame stalls)
 - 🔲 Plays audio without crackling
@@ -113,10 +113,12 @@ Pong clone playable (one of the example projects) with Lua scripting and audio
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| Custom Lighting System | High | Rendering | Visuals | 0% |
 | Particle System | High | Rendering, ECS | VFX | 0% |
+| Shader System | High | Rendering | Custom Effects | 0% |
+| Custom Lighting System | High | Rendering | Visuals | 0% |
 | Animation System | High | ECS | Character Animation | 0% |
 | Camera System | High | Rendering | Viewport | 0% |
+| Font Support | Medium | Lighting | 2.5D Effects | 0% |
 | GUI / Widget System | High | Rendering, Input | Menus, HUD | 0% |
 | AI: State Machines | High | ECS | Entity AI | 0% |
 | AI: Behaviour Trees | Medium | State Machines | Entity AI | 0% |
@@ -130,9 +132,19 @@ Pong clone playable (one of the example projects) with Lua scripting and audio
 | PAK Archive System | Medium | Compression | Distribution | 0% |
 | Loading Manager (Batch/Preload) | High | Asset Manager | Performance | 0% |
 | Normal Map Support | Medium | Lighting | 2.5D Effects | 0% |
-| Font Support | Medium | Lighting | 2.5D Effects | 0% |
-| Shader System | Medium | Rendering | Custom Effects | 0% |
 | Delta Patching | Medium | PAK System | Updates | 0% |
+| Scene Editor | High | ImGui, ECS | Level Design | 0% |
+| Sprite Editor | Medium | ImGui, Rendering | Art Pipeline | 0% |
+| Widget Editor | Medium | GUI System | UI Design | 0% |
+| MIDI Editor | Medium | Audio System | Music | 0% |
+| Particle Editor | Low | Particle System | VFX Design | 0% |
+| Game Terminal | Medium | Lua VM | Debug Console | 0% |
+| Project Manager | High | CMake | User Onboarding | 0% |
+| Project Configurator | Medium | INI Parser | Settings | 0% |
+| PAK Builder (CLI) | Medium | PAK System | Distribution | 0% |
+| Profiler (GUI) | High | Profiler Backend | Visualization | 0% |
+| Sequence Maker | Medium | Event System | Cutscenes | 0% |
+| Complete Tool Suite | Medium | Every Tool | Development | 0% |
 
 ### Objective
 **scenes/level1.ini**:
@@ -182,6 +194,7 @@ Platformer prototype complete (one of the example projects) with custom shaders 
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
+| Cross-Platform Build Scripts | High | CMake | Distribution | 0% |
 | R36S-Specific Optimization | High | All Systems | Performance | 0% |
 | Memory Leak Detection | High | Profiler | Stability | 0% |
 | Crash Reporter | High | Error Handling | Support | 0% |
@@ -241,7 +254,7 @@ Platformer prototype complete (one of the example projects) with custom shaders 
 
 #### Audio
 - 🔲 16 - 32 simultaneous channels
-- 🔲 <5ms mixing latency
+- 🔲 <10ms mixing latency
 
 #### General
 - 🔲 Ships on Windows, Linux, R36S
@@ -274,4 +287,9 @@ Third party expands platformer example with extra level and creates build for al
 - Sprite Rigging will be a sprite assembled into parts and then it might expand into a live2D style mesh deformation
 - Delta Patching need further research into how binary diff algorithms work (may not happen at all)
 - Garbage Collector maybe needs a toggle to run automatically or on demand to avoid unexpected spikes
+- Lua FFI Performance on ARM is a bit tight so it may be better to use C API instead of FFI if it becomes too slow
+- OpenAL-Soft binary size (1 MB) might be a bit big for a library on the embedded target
+- ImGui should never be exported to R36S. Editors desktop-only and runtime ships separately; headless mode for R36S (no editor)
+- Multi-threaded adds complexity since synchonization bugs are hard to reproduce
+- Cross-Platform CMake maintenance -> Three toolchains (MSVC, GCC, ARM) = 3x testing
 
