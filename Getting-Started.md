@@ -86,6 +86,11 @@ If the total frame budget for 60 fps is 16.6 ms and the average frame time is be
 
 ## Working with R36S
 
+> AeolusUX's [Starter Guide](https://ko-fi.com/Post/R3XS-Comprehensive-Guide-X8X6UJY00)
+
+> [u/dovgro](https://www.reddit.com/user/dovgro/)'s [R36S Programming Guide](https://www.reddit.com/r/R36S/comments/1fds3ey/native_programming_of_the_r36s/?share_id=AmJSU48_SPUpEEWZEFFEn&utm_content=1&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1)
+
+
 ### Recommended practices
 * Minimize heap allocations, use Arena/Pool/Frame allocators
 * Keep asset sizes small and stream asynchronously
