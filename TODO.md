@@ -4,15 +4,15 @@
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| Specialized Custom Data Structures / Type Definitions | Critical |  | Most Systems | 0% |
+| Specialized Custom Data Structures / Type Definitions | Critical |  | Most Systems | 45% |
 | INI Parser | Critical |  | Most Systems | 10% |
 | Memory Allocators / Zones | Critical |  | ECS, Rendering, Assets | 0% |
 | Multithread Structure | Critical | Memory | ECS, Rendering, Assets | 0% |
 | Logging System | Critical | INI Parser | Debugging, Profiling | 0% |
 | CMake Dependency System | Critical |  | Build System | 0% |
-| Backend Abstraction (GLFW/DRM) | Critical | INI Parser | Rendering, Input | 0% |
+| Backend Abstraction (GLFW/DRM) | Critical | INI Parser | Rendering, Input | 10% |
 | Input System (Bitwise) | Critical | Backend, CMake Dependencies | Gameplay | 0% |
-| Error Handling | High |  | Most Systems | 0% |
+| Error Handling | High |  | Most Systems | 30% |
 
 ### Objective
 **main.cpp**:
