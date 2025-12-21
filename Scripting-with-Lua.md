@@ -31,8 +31,9 @@ Lua integration is built to make scripting simple. You can create behaviors, int
 In the engine root:
 
 ```bash
-make USE_LUA=1
+cmake USE_LUA=1
 ```
+> This is not correct
 
 This compiles Lua bindings and enables the ScriptSystem.
 
@@ -64,5 +65,3 @@ Lua was chosen because:
 * Compatible with C++-side memory zones and arena allocators.
 
 > Other options (e.g., Python, AngelScript) were rejected due to larger memory footprints, longer startup times, and more complex binding layers.
-
-## Lua API Reference
