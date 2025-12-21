@@ -78,8 +78,8 @@ If the total frame budget for 60 fps is 16.6 ms and the average frame time is be
 
 -->
 ### Miscellaneous Information
-* Engine builds are Makefile-based
-* Logging is handled **asynchronously** via _spdlog_
+* Engine builds are CMake-based
+* Logging is handled **asynchronously**
 * `.ini` files are used for project and input configuration
 * Thread-local memory zones reduce heap contention and improve performance
 * Asset streaming is asynchronous to prevent frame stalls
