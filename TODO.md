@@ -1,18 +1,24 @@
 # Tasks
 
+> - 🔵 Complete
+> - 🟢 Mostly complete
+> - 🟡 Usable
+> - 🔴 Non-usable 
+> - ⚪ No implementation
+<!-- > - ❌ Dropped-->
+
 ## Foundations
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| Specialized Custom Data Structures / Type Definitions | Critical |  | Most Systems | 45% |
-| INI Parser | Critical |  | Most Systems | 10% |
-| Memory Allocators / Zones | Critical |  | ECS, Rendering, Assets | 0% |
-| Multithread Structure | Critical | Memory | ECS, Rendering, Assets | 0% |
-| Logging System | Critical | INI Parser | Debugging, Profiling | 0% |
-| CMake Dependency System | Critical |  | Build System | 0% |
-| Backend Abstraction (GLFW/DRM) | Critical | INI Parser | Rendering, Input | 10% |
-| Input System (Bitwise) | Critical | Backend, CMake Dependencies | Gameplay | 0% |
-| Error Handling | High |  | Most Systems | 30% |
+| Specialized Custom Data Structures / Type Definitions | Critical |  | Most Systems | 🟢 |
+| INI Parser | Critical |  | Most Systems | 🟢 |
+| Memory Allocators / Zones | Critical |  | ECS, Rendering, Assets | ⚪ |
+| Multithread Structure | Critical | Memory | ECS, Rendering, Assets | ⚪ |
+| Logging System | Critical | INI Parser | Debugging, Profiling | 🟡 |
+| Backend Abstraction (GLFW/DRM) | Critical | INI Parser | Rendering, Input | 🔴 |
+| Input System (Bitwise) | Critical | Backend, CMake Dependencies | Gameplay | ⚪ |
+| Error Handling | High |  | Most Systems | 🟡 |
 
 ### Objective
 **main.cpp**:
@@ -56,18 +62,19 @@ Empty loop boots on all platforms with memory zones functional
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| ECS System (Lightweight) | Medium | Memory | Gameplay, Rendering | 0% |
-| Rendering Pipeline (2D) | Critical | Backend, Memory | Visuals | 0% |
-| Texture Loading (stb_image) | Critical | Rendering | Sprites | 0% |
-| Sprite Rendering | Critical | Rendering, ECS | Visuals | 0% |
-| Asset Manager (Basic) | Critical | Memory, Multithread | Assets | 0% |
-| Lua Integration (VM) | Critical | Memory | Scripting | 0% |
-| Lua Bindings (Core) | Critical | Lua VM, ECS | Gameplay | 0% |
-| Audio System (OpenAL) | High | Assets Manager | Sound | 0% |
-| Event System | High |  | Decoupling | 0% |
-| Scene Manager | High | ECS | Level Loading | 0% |
-| Simple 2D Physics | High* | ECS | Gameplay | 0% |
-| Project Structure Generator | High* | CMake | User Projects | 0% |
+| ECS System (Lightweight) | Medium | Memory | Gameplay, Rendering | 🔴 |
+| Rendering Pipeline (2D) | Critical | Backend, Memory | Visuals | ⚪ |
+| Texture Loading (stb_image) | Critical | Rendering | Sprites | ⚪ |
+| Sprite Rendering | Critical | Rendering, ECS | Visuals | ⚪ |
+| Asset Manager (Basic) | Critical | Memory, Multithread | Assets | ⚪ |
+| Lua Integration (VM) | Critical | Memory | Scripting | ⚪ |
+| Lua Bindings (Core) | Critical | Lua VM, ECS | Gameplay | ⚪ |
+| Audio System (OpenAL) | High | Assets Manager | Sound | ⚪ |
+| Event System | High |  | Decoupling | ⚪ |
+| Scene Manager | High | ECS | Level Loading | ⚪ |
+| Simple 2D Physics | High* | ECS | Gameplay | ⚪ |
+| CMake Dependency System | Critical |  | Build System | ⚪ |
+| Project Structure Generator | High* | CMake | User Projects | ⚪ |
 
 > * May vary if other needs arise
 
@@ -113,38 +120,38 @@ Pong clone playable (one of the example projects) with Lua scripting and audio
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| Particle System | High | Rendering, ECS | VFX | 0% |
-| Shader System | High | Rendering | Custom Effects | 0% |
-| Custom Lighting System | High | Rendering | Visuals | 0% |
-| Animation System | High | ECS | Character Animation | 0% |
-| Camera System | High | Rendering | Viewport | 0% |
-| Font Support | Medium | Lighting | 2.5D Effects | 0% |
-| GUI / Widget System | High | Rendering, Input | Menus, HUD | 0% |
-| AI: State Machines | High | ECS | Entity AI | 0% |
-| AI: Behaviour Trees | Medium | State Machines | Entity AI | 0% |
-| Template Objects | High | Memory | Gameplay | 0% |
-| Object Pools | High | Memory, Template Objects | Performance | 0% |
-| Profiler | High | Logging | Optimization | 0% |
-| Scene Serialization (.ini) | High | ECS, INI Parser | Level Editing | 0% |
-| Garbage Collector | Medium | Memory | Automatic Clean-up | 0% |
-| Hot Reloading (Lua) | Medium | Lua VM | Development | 0% |
-| Hot Reloading (C++) | Medium | Build System | Development | 0% |
-| PAK Archive System | Medium | Compression | Distribution | 0% |
-| Loading Manager (Batch/Preload) | High | Asset Manager | Performance | 0% |
-| Normal Map Support | Medium | Lighting | 2.5D Effects | 0% |
-| Delta Patching | Medium | PAK System | Updates | 0% |
-| Scene Editor | High | ImGui, ECS | Level Design | 0% |
-| Sprite Editor | Medium | ImGui, Rendering | Art Pipeline | 0% |
-| Widget Editor | Medium | GUI System | UI Design | 0% |
-| MIDI Editor | Medium | Audio System | Music | 0% |
-| Particle Editor | Low | Particle System | VFX Design | 0% |
-| Game Terminal | Medium | Lua VM | Debug Console | 0% |
-| Project Manager | High | CMake | User Onboarding | 0% |
-| Project Configurator | Medium | INI Parser | Settings | 0% |
-| PAK Builder (CLI) | Medium | PAK System | Distribution | 0% |
-| Profiler (GUI) | High | Profiler Backend | Visualization | 0% |
-| Sequence Maker | Medium | Event System | Cutscenes | 0% |
-| Complete Tool Suite | Medium | Every Tool | Development | 0% |
+| Particle System | High | Rendering, ECS | VFX | ⚪ |
+| Shader System | High | Rendering | Custom Effects | ⚪ |
+| Custom Lighting System | High | Rendering | Visuals | ⚪ |
+| Animation System | High | ECS | Character Animation | ⚪ |
+| Camera System | High | Rendering | Viewport | ⚪ |
+| Font Support | Medium | Lighting | 2.5D Effects | ⚪ |
+| GUI / Widget System | High | Rendering, Input | Menus, HUD | ⚪ |
+| AI: State Machines | High | ECS | Entity AI | ⚪ |
+| AI: Behaviour Trees | Medium | State Machines | Entity AI | ⚪ |
+| Template Objects | High | Memory | Gameplay | ⚪ |
+| Object Pools | High | Memory, Template Objects | Performance | ⚪ |
+| Profiler | High | Logging | Optimization | ⚪ |
+| Scene Serialization (.ini) | High | ECS, INI Parser | Level Editing | ⚪ |
+| Garbage Collector | Medium | Memory | Automatic Clean-up | ⚪ |
+| Hot Reloading (Lua) | Medium | Lua VM | Development | ⚪ |
+| Hot Reloading (C++) | Medium | Build System | Development | ⚪ |
+| PAK Archive System | Medium | Compression | Distribution | ⚪ |
+| Loading Manager (Batch/Preload) | High | Asset Manager | Performance | ⚪ |
+| Normal Map Support | Medium | Lighting | 2.5D Effects | ⚪ |
+| Delta Patching | Medium | PAK System | Updates | ⚪ |
+| Scene Editor | High | ImGui, ECS | Level Design | ⚪ |
+| Sprite Editor | Medium | ImGui, Rendering | Art Pipeline | ⚪ |
+| Widget Editor | Medium | GUI System | UI Design | ⚪ |
+| MIDI Editor | Medium | Audio System | Music | ⚪ |
+| Particle Editor | Low | Particle System | VFX Design | ⚪ |
+| Game Terminal | Medium | Lua VM | Debug Console | ⚪ |
+| Project Manager | High | CMake | User Onboarding | ⚪ |
+| Project Configurator | Medium | INI Parser | Settings | ⚪ |
+| PAK Builder (CLI) | Medium | PAK System | Distribution | ⚪ |
+| Profiler (GUI) | High | Profiler Backend | Visualization | ⚪ |
+| Sequence Maker | Medium | Event System | Cutscenes | ⚪ |
+| Complete Tool Suite | Medium | Every Tool | Development | ⚪ |
 
 ### Objective
 **scenes/level1.ini**:
@@ -194,35 +201,35 @@ Platformer prototype complete (one of the example projects) with custom shaders 
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| Cross-Platform Build Scripts | High | CMake | Distribution | 0% |
-| R36S-Specific Optimization | High | All Systems | Performance | 0% |
-| Memory Leak Detection | High | Profiler | Stability | 0% |
-| Crash Reporter | High | Error Handling | Support | 0% |
-| Batch Rendering | High | Rendering | Performance | 0% |
-| Multithreaded Asset Loading | High | Asset Manager | Loading Times | 0% |
-| Occlusion Culling | Medium | Rendering | Performance | 0% |
-| Texture Streaming | Medium | Asset Manager | Memory | 0% |
-| Audio Mixing/DSP | Medium | Audio System | Quality | 0% |
+| Cross-Platform Build Scripts | High | CMake | Distribution | ⚪ |
+| R36S-Specific Optimization | High | All Systems | Performance | ⚪ |
+| Crash Reporter | High | Error Handling | Support | ⚪ |
+| Batch Rendering | High | Rendering | Performance | ⚪ |
+| Occlusion Culling | Medium | Rendering | Performance | ⚪ |
+| Texture Streaming | Medium | Asset Manager | Memory | ⚪ |
+| Audio Mixing/DSP | Medium | Audio System | Quality | ⚪ |
+<!--| Memory Leak Detection | High | Profiler | Stability | ❌ |-->
+<!--| Multithreaded Asset Loading | High | Asset Manager | Loading Times | ❌ |-->
 
 ### QA
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| Unit Tests (Core Systems) | High | All Systems | Stability | 0% |
-| Performance Benchmarks | High | Profiler | Marketing | 0% |
-| R36S Hardware Testing | High | All Systems | Launch | 0% |
-| Integration Tests | Medium | All Systems | Stability | 0% |
-| Stress Tests (10k Entities) | Medium | ECS | Limits | 0% |
+| Unit Tests (Core Systems) | High | All Systems | Stability | ⚪ |
+| Performance Benchmarks | High | Profiler | Marketing | ⚪ |
+| R36S Hardware Testing | High | All Systems | Launch | ⚪ |
+| Stress Tests (10k Entities) | Medium | ECS | Limits | ⚪ |
+<!--| Integration Tests | Medium | All Systems | Stability | ❌ |-->
 
 ### Documentation & Examples
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| Tutorial Game (Pong) | High | All Systems | Onboarding | 0% |
-| Tutorial Game (Platformer) | High | All Systems | Onboarding | 0% |
-| API Documentation | High | All Systems | Users | 0% |
-| Sample Assets Pack | Medium | None | Users | 0% |
-| Tutorials | Low | Documentation | Marketing | 0% |
+| Tutorial Game (Pong) | High | All Systems | Onboarding | ⚪ |
+| Tutorial Game (Platformer) | High | All Systems | Onboarding | ⚪ |
+| API Documentation | High | All Systems | Users | ⚪ |
+| Sample Assets Pack | Medium | None | Users | ⚪ |
+| Tutorials | Low | Documentation | Marketing | ⚪ |
 
 ### Objective
 
