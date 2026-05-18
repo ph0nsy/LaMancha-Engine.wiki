@@ -11,7 +11,7 @@
 
 | Task | Priority | Dependencies | Blocks | Progress |
 |:----:|:--------:|:------------|:------:|:--------:|
-| Specialized Custom Data Structures / Type Definitions | Critical |  | Most Systems | 🟢 |
+| Specialized Custom Data Structures / Type Definitions / Math | Critical |  | Most Systems | 🟢 |
 | INI Parser | Critical |  | Most Systems | 🟢 |
 | Memory Allocators / Zones | Critical |  | ECS, Rendering, Assets | ⚪ |
 | Multithread Structure | Critical | Memory | ECS, Rendering, Assets | ⚪ |
